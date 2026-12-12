@@ -1284,6 +1284,324 @@
 			.secret-overlay::after,
 			.secret-overlay.is-active .secret-overlay__panel { animation: none; }
 		}
+
+		.mutual-link-grid {
+			grid-template-columns: 1fr;
+			gap: 14px;
+			width: min(100%, 700px);
+			margin-top: 42px;
+		}
+
+		.mutual-section .link-card {
+			flex-direction: row;
+			justify-content: flex-start;
+			min-height: 82px;
+			padding: 18px 22px;
+			gap: 0;
+			text-align: left;
+		}
+
+		.mutual-section .link-card:last-child { min-height: 82px; }
+
+		.mutual-section .link-card--xp {
+			border-color: rgba(112, 244, 227, .38);
+			background:
+				radial-gradient(ellipse at 0% 50%, rgba(57, 214, 203, .18), transparent 36%),
+				linear-gradient(112deg, rgba(19, 54, 76, .96), rgba(14, 24, 39, .96) 64%, rgba(37, 28, 63, .94));
+			box-shadow: 0 18px 42px rgba(0, 0, 0, .22), 0 0 28px rgba(48, 204, 207, .1), inset 0 1px 0 rgba(255, 255, 255, .1);
+		}
+
+		.mutual-section .link-card--xp::before {
+			top: 16px;
+			right: auto;
+			bottom: 16px;
+			left: 0;
+			width: 3px;
+			height: auto;
+			border-radius: 999px;
+			background: linear-gradient(180deg, #70f4e3, #8bb4ff);
+		}
+
+		.mutual-section .link-card--xp .link-card__icon--wide img {
+			filter: drop-shadow(0 0 8px rgba(112, 244, 227, .32));
+		}
+
+		.mutual-section .link-card--xp .link-label {
+			letter-spacing: .025em;
+		}
+
+		body.light-mode .mutual-section .link-card--xp {
+			border-color: rgba(28, 139, 159, .34);
+			background:
+				radial-gradient(ellipse at 0% 50%, rgba(47, 207, 190, .16), transparent 36%),
+				linear-gradient(112deg, rgba(232, 250, 248, .98), rgba(233, 241, 252, .96) 64%, rgba(244, 239, 255, .96));
+			box-shadow: 0 18px 42px rgba(31, 74, 105, .13), 0 0 26px rgba(36, 167, 174, .1), inset 0 1px 0 rgba(255, 255, 255, .92);
+		}
+
+		@media (hover: hover) {
+			.mutual-section .link-card--xp:hover,
+			.mutual-section .link-card--xp:focus-visible {
+				border-color: rgba(112, 244, 227, .76);
+				box-shadow: 0 22px 50px rgba(0, 0, 0, .26), 0 0 34px rgba(48, 204, 207, .2), inset 0 1px 0 rgba(255, 255, 255, .14);
+			}
+
+			body.light-mode .mutual-section .link-card--xp:hover,
+			body.light-mode .mutual-section .link-card--xp:focus-visible {
+				border-color: rgba(13, 126, 150, .58);
+				box-shadow: 0 22px 50px rgba(31, 74, 105, .18), 0 0 34px rgba(36, 167, 174, .18), inset 0 1px 0 rgba(255, 255, 255, .96);
+			}
+		}
+
+		body.color-vision-mode .mutual-section .link-card--xp,
+		body.light-mode.color-vision-mode .mutual-section .link-card--xp {
+			border-color: var(--text);
+			background: #111821;
+			box-shadow: none;
+		}
+
+		body.light-mode.color-vision-mode .mutual-section .link-card--xp { background: #fff; }
+		body.color-vision-mode .mutual-section .link-card--xp::before { background: var(--accent); }
+		body.color-vision-mode .mutual-section .link-card--xp img { filter: none; }
+
+		.mutual-section .link-card__icon {
+			width: 48px;
+			height: 48px;
+			flex: 0 0 48px;
+			border-color: rgba(210, 225, 241, .3);
+		}
+
+		.mutual-section .link-card__icon:not(.link-card__icon--wide) { margin-right: 16px; }
+
+		.mutual-section .link-card__icon--wide {
+			display: grid;
+			width: 60px;
+			height: 48px;
+			flex: 0 0 60px;
+			place-items: center;
+			overflow: visible;
+			margin-right: 4px;
+			border-color: transparent;
+			border-radius: 0;
+			background: transparent;
+			box-shadow: none;
+		}
+
+		.mutual-section .link-card__icon--wide img {
+			width: 60px;
+			height: auto;
+			max-width: none;
+			object-fit: contain;
+		}
+
+		.mutual-section .link-card__content {
+			align-items: flex-start;
+			text-align: left;
+		}
+
+		.mutual-signup {
+			border-style: dashed;
+			cursor: default;
+			pointer-events: none;
+		}
+
+		.mutual-signup__icon {
+			display: grid;
+			width: 48px;
+			height: 48px;
+			flex: 0 0 48px;
+			place-items: center;
+			border: 1px solid rgba(210, 225, 241, .3);
+			border-radius: 50%;
+			color: #55b8ee;
+			font-size: 1.5rem;
+		}
+
+		@media (max-width: 620px) {
+			.mutual-link-grid { gap: 12px; margin-top: 32px; }
+			.mutual-section .link-card { min-height: 76px; padding: 16px 18px; }
+			.mutual-section .link-card:last-child { min-height: 76px; }
+			.mutual-section .link-card__icon { width: 42px; height: 42px; flex-basis: 42px; }
+			.mutual-section .link-card__icon--wide { width: 54px; height: 42px; flex-basis: 54px; margin-right: 4px; }
+			.mutual-section .link-card__icon--wide img { width: 54px; }
+			.mutual-signup__icon { width: 42px; height: 42px; flex-basis: 42px; }
+		}
+
+		body {
+			background-image:
+				radial-gradient(ellipse at 16% 12%, rgba(40, 120, 164, .2), transparent 34%),
+				radial-gradient(ellipse at 86% 72%, rgba(100, 77, 190, .13), transparent 33%),
+				repeating-linear-gradient(0deg, rgba(139, 233, 253, .022) 0 1px, transparent 1px 76px),
+				repeating-linear-gradient(90deg, rgba(139, 233, 253, .022) 0 1px, transparent 1px 76px),
+				linear-gradient(145deg, #070b13, #0b1421 52%, #090c16);
+		}
+
+		body.light-mode {
+			background-image:
+				radial-gradient(ellipse at 12% 18%, rgba(81, 172, 212, .17), transparent 34%),
+				radial-gradient(ellipse at 86% 72%, rgba(125, 115, 220, .1), transparent 32%),
+				repeating-linear-gradient(0deg, rgba(18, 96, 123, .026) 0 1px, transparent 1px 76px),
+				repeating-linear-gradient(90deg, rgba(18, 96, 123, .026) 0 1px, transparent 1px 76px),
+				linear-gradient(145deg, #f8fbfd, #eaf3f7 52%, #edf1fa);
+		}
+
+		.hero {
+			isolation: isolate;
+			overflow: hidden;
+		}
+
+		.hero::before {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: min(76vw, 680px);
+			aspect-ratio: 1;
+			border: 1px solid rgba(112, 244, 227, .13);
+			border-radius: 50%;
+			background: radial-gradient(circle, rgba(112, 244, 227, .055), transparent 64%);
+			box-shadow: 0 0 0 24px rgba(112, 244, 227, .018), 0 0 0 52px rgba(139, 180, 255, .014);
+			content: "";
+			pointer-events: none;
+			transform: translate(-50%, -50%);
+		}
+
+		.hero__content { position: relative; z-index: 1; }
+
+		body.light-mode .hero::before {
+			border-color: rgba(8, 127, 130, .14);
+			background: radial-gradient(circle, rgba(47, 207, 190, .08), transparent 64%);
+			box-shadow: 0 0 0 24px rgba(8, 127, 130, .025), 0 0 0 52px rgba(98, 112, 191, .018);
+		}
+
+		.profile-section::before,
+		.link-section::before,
+		.mutual-section::before {
+			background: linear-gradient(90deg, transparent, var(--accent), transparent);
+			opacity: .42;
+		}
+
+		.profile-grid { counter-reset: profile-card; }
+
+		.profile-card {
+			counter-increment: profile-card;
+			border-radius: 20px;
+			background-image:
+				radial-gradient(ellipse at 100% 0%, rgba(112, 244, 227, .08), transparent 48%),
+				linear-gradient(145deg, rgba(18, 31, 48, .92), rgba(11, 19, 31, .82));
+		}
+
+		body.light-mode .profile-card {
+			background-image:
+				radial-gradient(ellipse at 100% 0%, rgba(8, 127, 130, .07), transparent 48%),
+				linear-gradient(145deg, rgba(255, 255, 255, .96), rgba(232, 243, 247, .92));
+		}
+
+		.profile-card::after {
+			position: absolute;
+			top: 20px;
+			right: 22px;
+			color: var(--accent);
+			content: "0" counter(profile-card);
+			font-family: "Consolas", "Yu Gothic", monospace;
+			font-size: .72rem;
+			font-weight: 700;
+			letter-spacing: .12em;
+			opacity: .72;
+		}
+
+		.link-card {
+			border-radius: 20px;
+		}
+
+		.link-card::before {
+			top: 16px;
+			right: auto;
+			bottom: 16px;
+			left: 0;
+			width: 3px;
+			height: auto;
+			border-radius: 999px;
+			background: linear-gradient(180deg, var(--accent), transparent);
+		}
+
+		body.color-vision-mode .link-card::before { background: var(--accent); }
+
+		.link-card__icon:not(.link-card__icon--wide) {
+			box-shadow: 0 8px 22px rgba(0, 0, 0, .14), inset 0 1px 0 rgba(255, 255, 255, .18);
+			transition: transform .28s ease, box-shadow .28s ease;
+		}
+
+		.link-card:hover .link-card__icon:not(.link-card__icon--wide) {
+			box-shadow: 0 10px 24px rgba(0, 0, 0, .2), 0 0 18px var(--accent-soft);
+			transform: scale(1.05);
+		}
+
+		.link-card:hover,
+		.link-card:focus-visible {
+			background-image:
+				radial-gradient(ellipse at 0% 50%, rgba(112, 244, 227, .13), transparent 46%),
+				linear-gradient(135deg, rgba(23, 34, 51, .98), rgba(8, 13, 23, .96));
+		}
+
+		body.light-mode .link-card:hover,
+		body.light-mode .link-card:focus-visible {
+			background-image:
+				radial-gradient(ellipse at 0% 50%, rgba(8, 127, 130, .1), transparent 46%),
+				linear-gradient(135deg, #fff, #e5eff7);
+		}
+
+		a.link-card:focus-visible {
+			outline: 2px solid var(--accent);
+			outline-offset: 4px;
+		}
+
+		body.color-vision-mode a.link-card:focus-visible {
+			outline: 3px solid var(--text);
+			outline-offset: 4px;
+		}
+
+		.mutual-signup {
+			border-color: rgba(112, 244, 227, .3);
+			background: linear-gradient(135deg, rgba(112, 244, 227, .08), rgba(139, 180, 255, .035));
+		}
+
+		body.light-mode .mutual-signup {
+			border-color: rgba(8, 127, 130, .3);
+			background: linear-gradient(135deg, rgba(8, 127, 130, .07), rgba(98, 112, 191, .035));
+		}
+
+		.mutual-signup__icon {
+			border-color: var(--accent-soft);
+			border-radius: 16px;
+			background: var(--accent-soft);
+			color: var(--accent);
+			box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
+		}
+
+		body.color-vision-mode .mutual-signup {
+			border-color: var(--text);
+			background: #111821;
+		}
+
+		body.light-mode.color-vision-mode .mutual-signup { background: #fff; }
+
+		@media (max-width: 620px) {
+			.link-grid,
+			.mutual-link-grid { gap: 24px; margin-top: 36px; }
+
+			.link-section .link-card,
+			.mutual-section .link-card { min-height: 96px; padding: 20px 20px; }
+
+			.mutual-section .link-card:last-child { min-height: 112px; }
+
+			.mutual-section .link-card__icon { width: 42px; height: 42px; flex-basis: 42px; }
+			.mutual-section .link-card__icon--wide { width: 54px; height: 42px; flex-basis: 54px; margin-right: 4px; }
+			.mutual-section .link-card__icon--wide img { width: 54px; }
+			.mutual-signup__icon { width: 42px; height: 42px; flex-basis: 42px; }
+
+			.profile-section__content,
+			.link-section__content,
+			.mutual-section__content { padding-top: 64px; }
+		}
 	</style>
 </head>
 <body>
@@ -1351,11 +1669,13 @@
 			<div class="mutual-section__content">
 				<h2 id="mutual-title">Mutual Links</h2>
 				<div class="mutual-link-grid">
-					<a class="link-card" href="https://link.sakudayo.com" target="_blank" rel="noreferrer"><span class="link-card__icon"><img src="3.png" alt="Sakuのアイコン"></span><span class="link-card__content"><span class="link-label">Saku</span><span class="link-sub">ガジェットとWeb制作が好きな学生！</span></span></a>
-					<a class="link-card" href="https://tikuwa.me/" target="_blank" rel="noreferrer"><span class="link-card__icon"><img src="4.png" alt="ちくわの練り物のアイコン"></span><span class="link-card__content"><span class="link-label">ちくわの練り物</span><span class="link-sub">o((>ω< ))o</span></span></a>
-					<a class="link-card" href="https://hikaproj.com/new/" target="_blank" rel="noreferrer"><span class="link-card__icon"><img src="5.png" alt="HIkaprojのアイコン"></span><span class="link-card__content"><span class="link-label">HIkaproj</span></span></a>
-					<a class="link-card" href="https://xp-zultra.github.io/" target="_blank" rel="noreferrer"><span class="link-card__icon link-card__icon--wide"><img src="6.png" alt="XP＠ニコニコeRのアイコン"></span><span class="link-card__content"><span class="link-label">XP＠ニコニコeR</span></span></a>
-					<div class="link-card disabled-link-card" aria-disabled="true" tabindex="-1" role="note" style="cursor: default; pointer-events: none;"><span class="link-card__content"><span class="link-label">Mutual Link</span><span class="link-sub">相互リンク募集中！<br>XのDMに来てください！</span></span></div>
+					<a class="link-card" href="https://link.sakudayo.com" target="_blank" rel="noreferrer"><span class="link-card__icon"><img src="3.png" alt="Sakuのアイコン"></span><span class="link-card__content"><span class="link-label">Saku</span><span class="link-sub">link.sakudayo.com</span></span></a>
+					<a class="link-card" href="https://tikuwa.me/" target="_blank" rel="noreferrer"><span class="link-card__icon"><img src="4.png" alt="ちくわの練り物のアイコン"></span><span class="link-card__content"><span class="link-label">ちくわの練り物</span><span class="link-sub">tikuwa.me</span></span></a>
+					<a class="link-card" href="https://hikaproj.com/new/" target="_blank" rel="noreferrer"><span class="link-card__icon"><img src="5.png" alt="HIkaprojのアイコン"></span><span class="link-card__content"><span class="link-label">HIkaproj</span><span class="link-sub">hikaproj.com</span></span></a>
+					<a class="link-card link-card--xp" href="https://xp-zultra.github.io/" target="_blank" rel="noreferrer"><span class="link-card__icon link-card__icon--wide"><img src="6.png" alt="XP＠ニコニコeRのアイコン"></span><span class="link-card__content"><span class="link-label">XP＠ニコニコeR</span><span class="link-sub">xp-zultra.github.io</span></span></a>
+					<a class="link-card" href="https://osayuchan.github.io/osayume" target="_blank" rel="noreferrer"><span class="link-card__icon"><img src="7.png" alt="OSAYU.のアイコン"></span><span class="link-card__content"><span class="link-label">𝐎𝐒𝐀𝐘𝐔.</span><span class="link-sub">osayuchan.github.io/osayume</span></span></a>
+					<a class="link-card" href="https://donneko.net/" target="_blank" rel="noreferrer"><span class="link-card__icon"><img src="8.png" alt="donnekoのアイコン"></span><span class="link-card__content"><span class="link-label">donneko</span><span class="link-sub">donneko.net</span></span></a>
+					<div class="link-card disabled-link-card mutual-signup" aria-disabled="true" tabindex="-1" role="note"><span class="mutual-signup__icon" aria-hidden="true">+</span><span class="link-card__content"><span class="link-label">Mutual Link</span><span class="link-sub">相互リンク募集中！<br>XのDMに来てください！</span></span></div>
 				</div>
 			</div>
 		</section>
